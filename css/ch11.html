@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 스태틱은 부모로 보지 않음 */
+        .position-box {
+            position: relative;
+            box-sizing: border-box;
+            border: 1px solid#222;
+            width: 400px;
+            height: 400px;
+        }
+
+        .position-box>div {
+            box-sizing: border-box;
+            border: 1px solid #222;
+            width: 100px;
+            height: 100px;
+        }
+
+        .box1 {
+            position: absolute;
+            z-index: 1;
+            top: 1000;
+            left: 200;
+            background-color: #ff0055;
+        }
+
+        .box2 {
+            position: absolute;
+            top: 100;
+            left: 200;
+            background-color: #ff000888;
+        }
+
+        .position-box2 {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            box-sizing: border-box;
+            border: 1px solid #222;
+            width: 700px;
+            height: 1700px;
+        }
+
+        .box4 {
+            position: fixed;
+            top: 50px;
+            right: 300px;
+            box-sizing: border-box;
+            border: 1px solid #222;
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="position-box2">
+        <div class="position-box">
+            <div class="box1">박스1</div>
+            <div class="box2">박스2</div>
+            <div class="box3">박스3</div>
+        </div>
+    </div>
+
+    <div class="box4">
+
+    </div>
+</body>
+
+</html>

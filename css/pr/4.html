@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * p {
+            color: blue;
+        }
+
+        .card>p {
+            font-weight: bold;
+        }
+
+        .body>div>p {
+            background-color: lightyellow;
+        }
+
+        .menu>li.active {
+            color: red;
+        }
+
+        .menu>li.active+li {
+            text-decoration: underline;
+        }
+
+        .menu>li.active+li~li {
+            color: gray;
+        }
+
+        .join>input[type] {
+            border: 20px solid #333;
+        }
+
+        .join>input[type="password"] {
+            color: red;
+        }
+
+        .join>input[type="email"] {
+            background-color: aliceblue;
+        }
+
+        .links>a.links {
+            color: green;
+        }
+
+        .links>a:visited {
+            color: gray;
+        }
+
+        /* 
+        3. 입력창을 클릭해 커서가 들어가 있는 동안 배경색 lightyellow , 테두리 2px solid orange
+        4. 버튼에 마우스를 올리면 배경색 #222 , 글자색 #fff , 누르는 동안 배경색 #555 */
+
+        .form>input:hover {
+            background-color: lightyellow;
+            border: 2px soild orange;
+        }
+
+        .form>input:focus {
+            background-color: #222;
+            color: #fff;
+        }
+
+        .form>input:active {
+            background-color: #555;
+        }
+
+        .item {
+            height: 40px;
+            width: 120px;
+            background-color: lightgray;
+        }
+
+        .products>div:not(.soldout) {
+            background-color: lightgreen;
+        }
+
+        /* 3. 사용 가능한 버튼은 배경색 purple , 글자색 #fff */
+        .buttons>button:enabled {
+            background-color: purple;
+            color: #fff;
+        }
+
+        .buttons>button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        #terims{
+            display: none;
+            
+        }   
+
+        /* 라벨의 기본은 텍스트이기때문에 블록으로 처리해야 정사격형이든 어떤 모형이든 돰  
+           블록레벨, 인라인레벨, felx레벨도 너비 높이 설정가능, 정렬을 자유롭게 할 수 있음.  */
+        .agree>label{
+            display: flex;
+            
+            justify-content: center;
+            align-items: center;
+
+            border: 2px solid#222;
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        
+        }
+
+        .agree>input[type="checkbox"]:checked+label>div{
+            border-radius: 4px;
+            width: 30px;
+            height: 30px;
+            background-color: royalblue;
+        }
+
+        .tip>button:hover+div::before{
+            content: "� ";
+        }
+        
+        .tip>button:hover+div::after{
+            content: "필수";
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>공지사항</h2>
+        <p>공지사항입니다.</p>
+        <div class="body">
+            <p>본문 문장입니다.</p>
+            <div>
+                <p>더 깊은 문장입니다</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu">
+        <li>홈</li>
+        <li class="active">소개</li>
+        <li>상품</li>
+        <li>게시판</li>
+        <li>문의</li>
+    </div>
+
+    <form class="join">
+        <input type="text" placeholder="아이디">
+        <input type="password" placeholder="비밀번호">
+        <input type="email" placeholder="이메일">
+        <input placeholder="type 없음">
+    </form>
+
+
+    <div class="links">
+        <a href="https://naver.com">네이버</a>
+        <a href="https://daum.net">다음</a>
+    </div>
+    <div class="form">
+        <input type="text" placeholder="이름을 입력하세요">
+        <button>확인</button>
+    </div>
+
+    <div class="products">
+        <div class="item">사과</div>
+        <div class="item soldout">배</div>
+        <div class="item">포도</div>
+        <div class="item soldout">딸기</div>
+    </div>
+
+    <div class="buttons">
+        <button>장바구니</button>
+        <button disabled>품절</button>
+    </div>
+
+    <div class="agree">
+        <input type="checkbox" id="terms">
+        <label for="terms">
+            <div></div>
+        </label>
+        <span>이용약관에 동의합니다</span>
+    </div>
+    <div class="tip">
+        <button>도움말</button>
+        <div>약관 안내</div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            width: 100px;
+            height: 100px;
+        }
+
+        .box1 {
+            transition-property: transform;
+            transition-duration: 3s;
+            transition-timing-function: ease-in;
+            background-color: red;
+        }
+
+
+        .box2 {
+            transition-property: transform 0.5s ease-in-out;
+            transition-duration: 3s;
+            transition-timing-function: ease-in-out;
+            background-color: blue;
+        }
+
+        .box1:hover {
+            transform: scale(110%);
+        }
+
+        .box2:hover {
+            transform: rotate(180deg);
+        }
+
+        .box3 {
+            background-color: brown;
+        }
+
+        @keyframes box3-ani {
+            from{
+                border-radius: 0;
+            }
+
+            to{
+                border-radius: 50%;
+            }
+        }
+        .box3-button:active+.box3 {
+            animation-name: box3-ani;
+            animation-duration: 1s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate-reverse;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box1"></div>
+    <div class="box2"></div>
+    <button class="box3-button">클릭</button>
+    <div class="box3"></div>
+</body>
+
+</html>

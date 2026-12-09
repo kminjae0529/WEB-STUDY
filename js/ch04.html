@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" class="search">
+    <button onclick="handleSearcjOnClick()">검색</button>
+
+    <h1>김준일</h1>
+    <h1>김준이</h1>
+    <h1>김준삼</h1>
+    <h1 class="names"></h1>
+
+    <script>
+        function handleSearcjOnClick() {
+            // for~if를 하면서 내가 검색한 이름과 배열내부에서 똑같은 이름이 있다면, 그 이름에 (+--) 붙히기
+            const searchInput = document.querySelector('.search');
+            console.log(searchInput.value);
+            const h1Elements = document.querySelectorAll("h1");
+
+            for (let i = 0; i < h1Elements.length; i++) {
+                if (h1Elements[i].innerText === searchInput.value) {
+                    h1Elements[i].innerText += "(+--)";
+                } else {
+                    h1Elements[i].innerText = h1Elements[i].innerText.replace("(+--)", "");
+                }
+            }
+        }
+
+        document.querySelector('.names').innerHTML = '<em>강민재</em>';
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연습 - 이름 & 나이 테이블</title>
+    <style>
+        table {
+            margin-top: 12px;
+            border: 1px solid #222;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #222;
+            padding: 6px 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- TODO 1: 이름, 나이를 입력받을 input 2개와 '추가' button을 만들어 보세요 -->
+
+
+    <table class="users-tb">
+        <thead></thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        let users = [
+            { name: "김철수", age: 21 },
+            { name: "이영희", age: 24 },
+            { name: "박민준", age: 27 },
+        ];
+
+        // TODO 2: window.onload에서 render() 함수를 호출해 보세요
+        window.onload = () => {
+            render();
+        }
+
+        // TODO 3: render() 함수에서 tableTheadRender()와 tableTbodyRender()를 호출해 보세요
+        function render() {
+            tableTheadRender();
+            tableBodyRender();
+        }
+
+        // TODO 4: tableTheadRender() - thead에 '이름', '나이' 제목 줄을 넣어 보세요
+        function tableTheadRender() {
+            const thead = document.querySelector('.users-tb>thead');
+            thead.innerHTML = `
+        <tr>
+            <th>name</th>
+            <th>age</th>
+        </tr>
+        `;
+        }
+
+
+        // TODO 5: tableTbodyRender() - users 배열을 map + join("")으로 tbody에 넣어 보세요
+        function tableBodyRender() {
+            const tbody = document.querySelector('.users-tb>tbody');
+            tbody.innerHTML = '';
+
+            const test = users.map(m => `
+        <tr>
+            <td>${m.name}</td>
+            <td>${m.age}</td>
+        </tr>
+        `);
+            tbody.innerHTML = test.join("");
+
+        }
+
+
+        // TODO 6: handleAddOnClick() - 입력값을 읽어 스프레드 문법(...)으로 users에 추가하고, 표를 다시 그려 보세요
+        // (보너스) 추가한 뒤 입력창 비우기!
+
+    </script>
+</body>
+
+</html>

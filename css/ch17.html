@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 상대적인 크기를 지정하는 fr, px단위는 반응형 웹에 적합하지 않음 */
+        /* 자동으로 컬럼개수를 조절하는 repeat  auto fit : 남는공간없이 꽊 채움*/
+        html, body{
+            margin: 0;
+            height: 100vh;
+        }
+        .grid-box{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-rows: repeat(10, 100px) ;
+        }
+        .box{
+            box-sizing: border-box;
+            border: 1px solid#222;
+            background-color: #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-box">
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+    </div>
+</body>
+</html>

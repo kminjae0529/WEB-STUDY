@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="handleOnClick1();">1</button>
+    <button class="num2-button">2</button>
+    <button onclick="alert('3번호출'); handleOnClick3(this, event)">3</button>
+    
+    <!-- (this, event) => {
+        handleOnClick3(this, event)
+        alert('3번 호출');
+    } -->
+
+    <script>
+        // 객체 = 태그 = 요소
+        // 객체 내부 속성이 무조건 있음  
+        // 속성 = 필드랑 똑같은 것임 
+        // 태그의 속성 : <button class="num2-button"> 이런거
+        // 객체의 속성 : 속성은 무조건 '.'으로 해서 참조를 함 
+        // 메서드 : querySelector('.num2-button'); 속성에 기능이 있다면 메서드임 
+        function handleOnClick1(){
+            alert("1번클릭");
+        }
+        
+        const num2Button = document.querySelector('.num2-button');
+        num2Button.onclick = () => {
+            alert("2번클릭");
+        }
+
+        function handleOnClick3(t, e){
+            console.log(t);
+            console.log(e.target );
+        }
+    </script>
+</body>
+</html>

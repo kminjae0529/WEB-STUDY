@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .input-group {
+            box-sizing: border-box;
+            border: 1px solid #222;
+        }
+
+        .orders-tb {
+            box-sizing: border-box;
+            border: 1px solid #222;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            box-sizing: border-box;
+            border: 1px solid #222;
+            padding: 5px 15px;
+            text-align: center;
+        }
+
+        html,
+        body {
+            margin: 0;
+            height: 100vh;
+        }
+
+        #root {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .layout {
+            box-sizing: border-box;
+            border: 1px solid #dbdbdb;
+            padding: 20px;
+            min-width: 700px;
+            min-height: 400px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script>
+        let orders = [
+            {
+                orderId: "ORD-001",
+                customer: { name: "김준호", phone: "010-1234-5678" },
+                items: ["치킨", "콜라"],
+                totalPrice: 23000,
+                status: "배달완료",
+                orderedAt: "2026-11-28T18:30:00",
+            },
+            {
+                orderId: "ORD-002",
+                customer: { name: "한소희", phone: "010-2345-6789" },
+                items: ["떡볶이", "순대", "튀김"],
+                totalPrice: 18500,
+                status: "배달중",
+                orderedAt: "2026-11-29T12:10:00",
+            },
+            {
+                orderId: "ORD-003",
+                customer: { name: "오세훈", phone: "010-3456-7890" },
+                items: ["피자"],
+                totalPrice: 27000,
+                status: "주문접수",
+                orderedAt: "2026-11-30T09:45:00",
+            },
+            {
+                orderId: "ORD-004",
+                customer: { name: "윤아름", phone: "010-4567-8901" },
+                items: ["짜장면", "탕수육"],
+                totalPrice: 32000,
+                status: "취소",
+                orderedAt: "2026-11-30T10:05:00",
+            },
+        ];
+
+        let orderInputs = {
+            orderId: "",
+            name: "",
+            phone: "",
+            items: [{
+                id: 1,
+                label: 'item1',
+                value: ""
+            }],
+            totalPrice: "",
+            status: "",
+            orderedAt: "",
+        };
+
+        window.onload = () => {
+            render();
+        };
+
+        function render() {
+            const root = document.querySelector('#root');
+
+            root.innerHTML = `
+                <div class="layout">${App()}</div>
+            `;
+        }
+
+        function App() {
+            return `
+            <div>
+                ${Register()}
+                ${OrderTable()}
+            </div>`;
+        }
+
+        function Register() {
+            return `
+            <div>
+                ${TextInput({ label: 'orderId', value: orderInputs.orderId })}
+                ${TextInput({ label: 'name', value: orderInputs.name })}
+                ${TextInput({ label: 'phone', value: orderInputs.phone })}
+                ${orderInputs.items.map(i => TextInput({ label: i.label, id: i.id, value: i.value })).join("")}
+                ${AddItemButton()}
+                ${TextInput({ label: 'totalPrice', value: orderInputs.totalPrice })}
+                ${TextInput({ label: 'status', value: orderInputs.status })}
+                ${TextInput({ label: 'orderedAt', value: orderInputs.orderedAt })}
+                ${RegisterButton()}
+            </div>`;
+        }
+
+        function OrderTable() {
+            return `
+            <table class="orders-tb" style="margin-top: 16px;">
+                <thead>
+                    <tr>
+                        <th>주문번호</th>
+                        <th>고객명</th>
+                        <th>전화번호</th>
+                        <th>메뉴</th>
+                        <th>총액</th>
+                        <th>상태</th>
+                        <th>주문시각</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${orders.map(o => `
+                        <tr>
+                            <td>${o.orderId}</td>
+                            <td>${o.customer.name}</td>
+                            <td>${o.customer.phone}</td>
+                            <td>${o.items.join(", ")}</td>
+                            <td>${o.totalPrice}</td>
+                            <td>${o.status}</td>
+                            <td>${o.orderedAt}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>`;
+        }
+
+        const handleInputOnKeyup = (e, id) => {
+            const { name, value } = e.target;
+
+            if (name.startsWith('item')) {
+                orderInputs = {
+                    ...orderInputs,
+                    items: orderInputs.items.map(i => {
+                        if (i.id === id) {
+                            return {
+                                ...i,
+                                value: value,
+                            };
+                        }
+                        return i;
+                    }),
+                };
+                return;
+            }
+
+            orderInputs = {
+                ...orderInputs,
+                [name]: value,
+            };
+        };
+
+        function TextInput(props) {
+            return `
+            <div>
+                <label>${props.label}</label>
+                <input type="text" name="${props.label}" value="${props.value}" onkeyup="handleInputOnKeyup(event, ${props.id})">
+            </div>`;
+        }
+
+        const handleRegisterOnClick = () => {
+            const newOrder = {
+                orderId: orderInputs.orderId,
+                customer: {
+                    name: orderInputs.name,
+                    phone: orderInputs.phone,
+                },
+                items: orderInputs.items.map(i => i.value).filter(v => v.trim() !== ""),
+                totalPrice: Number(orderInputs.totalPrice),
+                status: orderInputs.status,
+                orderedAt: orderInputs.orderedAt,
+            };
+
+            orders = [...orders, newOrder];
+
+            // 등록 후 입력 상태 초기화
+            orderInputs = {
+                orderId: "",
+                name: "",
+                phone: "",
+                items: [{ id: 1, label: 'item1', value: "" }],
+                totalPrice: "",
+                status: "",
+                orderedAt: "",
+            };
+
+            render();
+        };
+
+        function RegisterButton() {
+            return `<button onclick="handleRegisterOnClick()">등록</button>`;
+        }
+
+        const handleAddItemOnClick = () => {
+            if (orderInputs.items.length >= 4) {
+                alert("4개까지");
+                return;
+            }
+
+            const lastId = orderInputs.items[orderInputs.items.length - 1].id;
+            const newItem = {
+                id: lastId + 1,
+                label: `item${lastId + 1}`,
+                value: "",
+            };
+            orderInputs.items = [...orderInputs.items, newItem];
+
+            render();
+        };
+
+        function AddItemButton() {
+            return `<button onclick="handleAddItemOnClick()">메뉴추가</button>`;
+        }
+    </script>
+</body>
+
+</html>

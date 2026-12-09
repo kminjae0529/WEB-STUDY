@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box {
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            width: 100px;
+            height: 50px;
+            background-color: black;
+        }
+
+        
+        /* 아무조건없이 플렉스 정렬하면 오른쪽 기준으로 정렬험 */
+        .fbox1 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            /* align-content: flex-start; */
+            /* align-items: flex-start; */
+            padding: 20px;
+            box-sizing: border-box;
+            border: 1px solid red;
+            width: 600px;
+            height: 400px;
+            ;
+     }
+
+        /* order의 기본값은 0 */
+        .fbox1>.box:nth-of-type(2n) {
+            align-self: flex-start;
+            order: 1;
+        }
+
+        /* 
+        .fbox1>.box:nth-last-child(1){
+            align-self: flex-start;
+        } */
+    </style>
+</head>
+
+<body>
+    <div class="fbox1">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+        <div class="box">7</div>
+        <div class="box">8</div>
+        <div class="box">9</div>
+        <div class="box">10</div>
+        <div class="box">11</div>
+        <div class="box">12</div>
+        <div class="box">13</div>
+    </div>
+</body>
+
+</html>

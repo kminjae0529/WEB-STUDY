@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .a1 {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+        }
+
+        .a2 {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+
+        }
+
+        #a1 {
+            width: 100px;
+            height: 100px;
+            background-color: brown;
+        }
+
+        #a2 {
+            width: 100px;
+            height: 100px;
+            background-color: yellow;
+
+        }
+
+        .a4 {
+            background-color: red;
+        }
+
+        .a4 {
+            background-color: red;
+        }
+
+        .a3 {
+            width: 100px;
+            height: 100px;
+            background-color: pink;
+        }
+
+        #a3 {
+            background-color: hotpink;
+
+        }
+
+        p {
+            width: 100px;
+            height: 100px;
+            background-color: purple;
+        }
+
+        #a4{
+            background-color: green !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="a1"></div>
+    <div class="a1"></div>
+    <div class="a2"></div>
+    <div id="a1"></div>
+    <div id="a2"></div>
+    <div id="a2"></div>
+    <!--아이디 선택자가 우선순위가 높음 / id > class / p 좌측이 제일 높은순임 -->
+    <!--전부 다 p 태그이기때문에 코드를 p태그에만 쓰고 class에 넒이 높이 안줘도 됨, 코드 덮어씌우기 가능함 -->
+    <!-- 결론 : !important < 인라인(<p style="") < id < class < 태그선택자(p, h1)-->
+    <p class="a3"></p>
+    <p class="a3" id="a3"></p>
+    <p></p>
+    <!-- 같은 우선순위라면 마지막에 쓴 컬러가 채택됨(위에 스타일에서 순서) -->
+    <p class="a3 a4"></p>
+    <p class="a3 a4" id="a3" style="background-color: black;"></p>
+    <p class="a3 a4" id="a4" style="background-color: black;"></p>
+    <!-- div한테 속성을 주면 p태그까지 속성이 전달됨(글자색은 상속이되지만, 배경색은 상속되지 않음)-->
+    <div>
+        <p></p>
+    </div>
+
+</body>
+
+</html>

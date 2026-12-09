@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .p-box{
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: stretch;
+            box-sizing: border-box;
+            border: 1px solid #222;
+            background-color: #eee;
+            width: 600px;
+            height: 400px;
+        }
+
+        .box{
+            box-sizing: border-box;
+            border: 1px solid #222;
+            width: 300px;
+            background-color: #fff;
+        }
+
+        /* 플렉스 그로우 : 남은 비율을 동일 비율로 가져간다 기본비율 0 0 0  */
+        /* 플렉스 쉬링크 : 넘친 값을 줄일 때 사용 / 쉬링크 쓰기 전 전제 조건임. flex-wrap: nowrap; 줄바꿈이 없어야 해 기본은 1 1 1  */
+        .c-box1{
+            flex-shrink: 2;
+        }
+
+
+        .c-box2{
+            flex-shrink: 1;
+        }
+
+
+        .c-box3{
+            flex-shrink: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="p-box">
+        <div class="box c-box1"></div>
+        <div class="box c-box2"></div>
+        <div class="box c-box3"></div>
+    </div>
+</body>
+</html>

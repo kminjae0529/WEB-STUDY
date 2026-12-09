@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body>div:nth-of-type(1) {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-sizing: border-box;
+            border: 1px solid black;
+            padding: 20px;
+            width: 300px;
+            height: 600px;
+        }
+
+        body>div:nth-of-type(1)>div:nth-of-type(1) {
+            display: flex;
+            box-sizing: border-box;
+            border: 1px solid black;
+            width: 100%;
+            height: 40px;
+
+            &>input {
+                flex-grow: 1;
+                min-width: 0;
+            }
+
+            &>button {
+                padding: 5px 15px;
+            }
+        }
+
+        body>div:nth-of-type(1)>div:nth-of-type(2) {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid black;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        body>div:nth-of-type(1)>div:nth-of-type(2)>div {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-sizing: border-box;
+            border: 1px solid black;
+            padding: 0 8px;
+            width: 100%;
+            height: 40px;
+
+            &>input {
+                flex: 1;
+                min-width: 0;
+            }
+
+            &>button:nth-of-type(1) {
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+            }
+
+            &>button:nth-of-type(2) {
+                padding: 2px 8px;
+                cursor: pointer;
+            }
+        }
+
+        
+    </style>
+</head>
+
+<body>
+    <div>
+        <div>
+            <input type="text">
+            <button>초기화</button>
+        </div>
+        <button>추가하기</button>
+
+        <div>
+            <div>
+                <button></button>
+                <input type="text">
+                <button>추가/삭제</button>
+            </div>
+
+            <div>
+                <button></button>
+                <input type="text">
+                <button>추가/삭제</button>
+            </div>
+
+            <div>
+                <button></button>
+                <input type="text">
+                <button>추가/삭제</button>
+            </div>
+
+
+            <div>
+                <button></button>
+                <input type="text">
+                <button>추가/삭제</button>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

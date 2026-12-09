@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="root"></div>
+    <button onclick="hanleUploadOnClick()">업로드</button>
+
+
+    <script>
+        const rootNode = document.querySelector("#root");
+
+        const usernameInput = document.createElement("input");
+        usernameInput.type = 'text';
+
+        const profileFile = document.createElement("input");
+        profileFile.type = 'file';
+
+        rootNode.appendChild(usernameInput);
+        rootNode.appendChild(profileFile);
+
+        rootNode.innerHTML += `<input type ="file"></input>`;
+        rootNode.appendChild(document.createElement("span").appendChild(document.createTextNode("hello")));
+
+        let isAppended = false;
+
+        //기능만 구현할 때, 창만 띄우는 용도임 (조건걸기)
+        function hanleUploadOnClick() {
+            const inputFile = document.createElement("input")
+            inputFile.type = "file";
+            
+            if(!isAppended){
+                rootNode.appendChild(inputFile);
+                isAppended=true;
+            }
+            
+            inputFile.click();
+        }
+
+    </script>
+</body>
+
+</html>

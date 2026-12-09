@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="input-group">
+        <label>id</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>name</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>age</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>major</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>score</label>
+        <input type="text">
+    </div>
+
+    <div>
+        <button onclick="handleAddOnClick()">추가</button>
+    </div>
+
+    <table class="students-tb">
+        <thead></thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        // render를 사용하는 이유 : 표 또는 학생정보 추가 등 이런 테이블 경우에는 새로운 정보가 주입이 되어야 함 
+        // render를 안쓰면, 페이지 새로고침을 해도 값이 추가가 안되기때문에 render를 사용하는 것임
+        let students =
+            [
+                { id: 1, name: "김민수", age: 24, major: "컴퓨터공학", score: 88 },
+                { id: 2, name: "이서연", age: 22, major: "경영학", score: 95 },
+                { id: 3, name: "박지훈", age: 27, major: "전자공학", score: 72 },
+                { id: 4, name: "최유진", age: 25, major: "디자인", score: 81 },
+                { id: 5, name: "정하늘", age: 23, major: "컴퓨터공학", score: 64 },
+            ];
+
+        window.onload = () => {
+            render();
+        }
+            
+        function render(){
+            tableHeadRender();
+            tableBodyRender();
+        }
+
+        function tableHeadRender() {
+            const studentsThead = document.querySelector('.students-tb>thead');
+            studentsThead.innerHTML = `
+            <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>age</th>
+                <th>major</th>
+                <th>score</th>
+            </tr>
+            `;
+        }
+
+        function tableBodyRender(){
+            const studentsTbody = document.querySelector('.students-tb>tbody');
+            studentsTbody.innerHTML = ``;
+            const test = students.map(s => `
+            
+            <tr>
+                    <td>${s.id}</td>
+                    <td>${s.name}</td>
+                    <td>${s.age}</td>
+                    <td>${s.major}</td>
+                    <td>${s.score}</td>
+                </tr>
+                `);
+                studentsTbody.innerHTML = test.join("");
+        }
+
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .input-group {
+            display: flex;
+            box-sizing: border-box;
+            border: 1px solid #222;
+            width: 200px;
+
+            &>label {
+                display: flex;
+                justify-content: space-between;
+                flex-grow: 1;
+
+                &::after {
+                    content: ":";
+                }
+            }
+
+            &>input {
+                box-sizing: border-box;
+                outline: none;
+                border: none;
+                width: 150px;
+            }
+        }
+
+        table {
+            box-sizing: border-box;
+            border: 1px solid #222;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            box-sizing: border-box;
+            border: 1px solid #222;
+            padding: 5px 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="input-group">
+        <label>id</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>name</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>age</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>major</label>
+        <input type="text">
+    </div>
+    <div class="input-group">
+        <label>score</label>
+        <input type="text">
+    </div>
+
+    <div>
+        <button onclick="handleAddOnClick()">추가</button>
+    </div>
+
+    <table class="students-tb">
+        <thead></thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        let students =
+            [
+                { id: 1, name: "김민수", age: 24, major: "컴퓨터공학", score: 88 },
+                { id: 2, name: "이서연", age: 22, major: "경영학", score: 95 },
+                { id: 3, name: "박지훈", age: 27, major: "전자공학", score: 72 },
+                { id: 4, name: "최유진", age: 25, major: "디자인", score: 81 },
+                { id: 5, name: "정하늘", age: 23, major: "컴퓨터공학", score: 64 },
+            ];
+
+        window.onload = () => {
+            render();
+        }
+
+        function render() {
+            tableHeadRender();
+            tableBodyRender();
+        }
+
+        function tableHeadRender() {
+            // 쿼리셀럭터는 객체면 다 들고올수 있음
+            // const studentsTb = document.querySelector('.students-tb');
+            // const studentsThead = studentsTb.querySelector('thead');
+            // const studentTHead = document.querySelector('.studens-tb>thead');document잡고 해도 됨 
+            const studentsThead = document.querySelector('.students-tb>thead');
+            studentsThead.innerHTML =
+                `
+            <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>age</th>
+                <th>major</th>
+                <th>score</th>
+            </tr>
+        `;
+        }
+
+        function tableBodyRender() {
+
+            const studentsTbody = document.querySelector('.students-tb>tbody');
+            studentsTbody.innerHTML = ``; //내부 비워주기 !
+
+            const test = students.map(s => `
+                <tr>
+                    <td>${s.id}</td>
+                    <td>${s.name}</td>
+                    <td>${s.age}</td>
+                    <td>${s.major}</td>
+                    <td>${s.score}</td>
+                </tr>
+            `);
+            studentsTbody.innerHTML = test.join("");
+            // 조인의 기본 속성은 쉼표(,)이고 그걸 공백으로 바꾸는 행위임
+        }
+
+        //문제 조건 : 입력창에서 사용자 정보를 입력받고, 그걸 배열에 추가하는 방법 
+        //입력 받는 input창, 그 내용을 전달하는 button을 만들고, 그 값이 스크립트 태그안에 전송
+        //기존에 있던 배열에서 ... 스프레드 문법으로 배열을 생성하는거임, 그 이후에 값을 추가
+        //필요조건 : input, button창 구현
+
+        function handleAddOnClick() {
+            const inputs = document.querySelectorAll(".input-group>input");
+            const studentObj = {
+                id: inputs[0].value,
+                name: inputs[1].value,
+                age: inputs[2].value,
+                major: inputs[3].value,
+                score: inputs[4].value,
+            }
+            console.log(studentObj);
+            // students.push(studentObj);
+
+            students = [...students, studentObj];
+            console.log(students);
+
+            tableBodyRender();
+        }
+
+
+    </script>
+</body>
+
+</html>

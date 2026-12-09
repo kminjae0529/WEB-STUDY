@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button name="num1" onclick="hanleOnClick(event)">1번</button>
+    <button name="num2" onclick="hanleOnClick(event)">2번</button>
+    <input type="text" name="in1" onkeyup="hanleOnKeyup(event)">
+    <input type="text" name="in2" onkeyup="hanleOnKeyup(event)">
+    <input type="text" class="username" onkeyup="hanleOnClick()">
+    <img src="./img1.png" class="img1">
+    <img src="./img2.png" class="img2">
+
+    <button onclick="handleOnChangeClick()">사진바꾸기</button>
+    <button onclick="handleOnRChangeClick()">원복</button>
+
+    <script>
+        function hanleOnClick(e) {
+            console.log(e.target);
+            console.log(e.target.name);
+        }
+
+        function hanleOnKeyup(e) {
+            console.log(e.target);
+            console.log(e.target.name);
+            console.log(e.target.value);
+        }
+        function hanleOnClick() {
+            const usernameButton = document.querySelector('.username');
+            usernameInput();
+        }
+
+        const usernameInput = () => {
+            console.log("실행");
+        }
+
+        function handleOnChangeClick() {
+            const changeClick = document.querySelector('.img1');
+             changePik();
+        }
+
+          function handleOnRChangeClick() {
+            const changeClick = document.querySelector('.img1');
+             revoke();
+        }
+
+        function changePik() {
+            const img1 = document.querySelector('.img1');
+            img1.src = "./img2.jpg";
+        }
+
+        function revoke() {
+            const img1 = document.querySelector('.img1');
+            img1.src = "./img1.png";
+        }
+        
+    </script>
+</body>
+
+</html>

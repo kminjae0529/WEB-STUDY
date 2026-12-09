@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div class="input-group">
+        <label>id</label>
+        <input type="text" placeholder="아아디를 입력해주새요">
+    </div>
+
+    <div class="input-group">
+        <label>name</label>
+        <input type="text" placeholder="이름을 입력해주세요">
+    </div>
+
+    <div class="input-group">
+        <label>category</label>
+        <input type="text" placeholder="카테고리를 입력해주세요">
+    </div>
+
+    <div class="input-group">
+        <label>price</label>
+        <input type="text" placeholder="가격을 입력해주세요">
+    </div>
+
+    <div class="input-group">
+        <label>stock</label>
+        <input type="text" placeholder="재고를 입력해주세요">
+    </div>
+
+    <div class="input-group">
+        <label>isSale</label>
+        <input type="text" placeholder="세일여부를 입력해주세요">
+    </div>
+
+    <button onclick="handleAddOnClick()">상품추가</button>
+
+    <table class="products-tb">
+        <thead></thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        let products = [
+            { id: 101, name: "무선 키보드", category: "전자기기", price: 45000, stock: 12, isSale: true },
+            { id: 102, name: "게이밍 마우스", category: "전자기기", price: 38000, stock: 0, isSale: false },
+            { id: 103, name: "모니터 받침대", category: "사무용품", price: 22000, stock: 30, isSale: true },
+            { id: 104, name: "USB-C 허브", category: "전자기기", price: 29000, stock: 5, isSale: false },
+            { id: 105, name: "노트북 파우치", category: "가방", price: 18000, stock: 0, isSale: true },
+        ];
+
+        window.onload = () => {
+            render();
+        }
+
+        function render() {
+            tableTheadRender();
+            tableTbodyRender();
+        }
+
+        function tableTheadRender() {
+            const productHead = document.querySelector(".products-tb > thead");
+            productHead.innerHTML = `
+             <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>category</th>
+                <th>price</th>
+                <th>stock</th>
+                <th>isSale</th>
+            </tr>
+            `;
+        }
+
+        function tableTbodyRender() {
+            const productBody = document.querySelector(".products-tb > tbody");
+            productBody.innerHTML = ``;
+
+            const test = products.map(p => `
+               <tr>
+                <td>${p.id}</td>
+                <td>${p.name}</td>
+                <td>${p.category}</td>
+                <td>${p.price}</td>
+                <td>${p.stock}</td>
+                <td>${p.isSale}</td>
+            </tr>
+            `);
+
+            productBody.innerHTML = test.join("");
+        }
+
+        function handleAddOnClick() {
+            const inputs = document.querySelectorAll(".input-group > input");
+            const productobj = {
+                id: inputs[0].value,
+                name: inputs[1].value,
+                category: inputs[2].value,
+                price: inputs[3].value,
+                stock: inputs[4].value,
+                isSale: inputs[5].value,
+            };
+            products = [...products, productobj];
+            tableTbodyRender();
+        }
+
+
+    </script>
+</body>
+
+</html>
