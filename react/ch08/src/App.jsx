@@ -16,11 +16,9 @@ function App() {
     console.log(todoObject);
 
     return <Layout>
-
         <TodoHeader setTodoObj={setTodoObject} />
         <TodoList todoObj={todoObject} setTodoObj={setTodoObject} />
-
     </Layout>
 }
 
-export default App;
+export default App; 

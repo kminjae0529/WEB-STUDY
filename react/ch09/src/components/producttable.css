@@ -1,0 +1,62 @@
+.product-table-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    & .table-summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: #475569;
+        padding: 0 2px;
+
+        & strong {
+            color: #111827;
+        }
+    }
+
+    & .product-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+
+        & th,
+        & td {
+            border: 1px solid #e2e6ec;
+            padding: 9px 10px;
+            text-align: center;
+        }
+
+        & thead th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        & tbody tr {
+            transition: background-color 0.12s ease;
+
+            &:hover {
+                background-color: #f8fafc;
+            }
+
+            &.selected {
+                background-color: #eff6ff;
+            }
+        }
+
+        & td.align-right {
+            text-align: right;
+        }
+
+        & td.align-left {
+            text-align: left;
+        }
+
+        & .empty-row {
+            padding: 28px 0;
+            color: #94a3b8;
+        }
+    }
+}

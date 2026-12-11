@@ -11,7 +11,7 @@ WEB-STUDY/
 ├── html/          # HTML5 기본 태그, 테이블, 폼 실습 + 학습정리 노트
 ├── css/           # CSS3 선택자, 박스 모델, Flex, 레이아웃, 미니 Todo UI
 ├── js/            # JavaScript 문법, 객체/배열, DOM 조작, 이벤트 실습
-└── react/         # Vite + React (ch01 ~ ch09)
+└── react/         # Vite + React (ch01 ~ ch10, state, pt01 ~ pt03)
 ```
 
 ---
@@ -74,7 +74,7 @@ rootNode.appendChild(input);
 
 ---
 
-## 4. ⚛️ React (`react/ch01` ~ `ch09`)
+## 4. ⚛️ React (`react/ch01` ~ `ch10`, `state`, `pt01` ~ `pt03`)
 
 ### `ch01` — JSX 기본 문법
 - 단일 태그는 반드시 `/`로 닫기 (`<input />`)
@@ -180,14 +180,146 @@ setTodoObj((prev) => ({
 }));
 ```
 
-### `ch09` — `useState` · `useRef` · `id` 기반 추가/삭제 복습
-- 항목마다 고유 `id`를 부여(`useRef(1)`)해 `key={item.id}`와 `filter(item => item.id !== deleteId)`로 정확한 1건 삭제 연습
+### `ch09` — 상품관리 ERP UI & 컴포넌트 분리
+- `Layout` · `Toolbar` · `ProductForm` · `ProductTable`로 화면 구역을 컴포넌트와 CSS별로 분리
 
 ```jsx
-const handleDeleteOnClick = () => {
-  const deleteId = Number(inputValue);
-  setInputList(inputList.filter((item) => item.id !== deleteId));
-  setInputValue('');
+<Layout>
+  <Toolbar />
+  <ProductForm />
+  <ProductTable />
+</Layout>
+```
+
+### `ch10` — 상품관리 ERP (검색 `filter` · 총합 `reduce` · 컴포넌트 분리)
+- `productObj = { lastId, products }`로 상품 목록 관리
+- **다중 조건 검색 (`filter` + `includes`)**과 **총 재고 금액 계산 (`reduce`)**을 체이닝으로 구현
+
+```jsx
+// 코드/상품명/분류 중 하나라도 keyword를 포함하면 통과 → 가격*재고 누적 합계
+const totalAmount = productObj.products
+  .filter(
+    (p) =>
+      p.code.includes(keyword) ||
+      p.name.includes(keyword) ||
+      p.category.includes(keyword)
+  )
+  .reduce((acc, cur) => acc + cur.price * cur.stock, 0);
+```
+
+---
+
+## 5. 🧩 State 원리 & 개인 실습 (`react/state`, `pt01` ~ `pt03`)
+
+### `state` — 상태 끌어올리기(`ABox` ↔ `BBox`) & `useState` 내부 원리 (`test.html`)
+- 형제 컴포넌트끼리 값을 공유할 때는 **공통 부모(`App`)**에 `useState`를 두고, 바꾸는 쪽엔 `set` 함수, 보여주는 쪽엔 값을 `props`로 전달
+- `test.html`: `useState`가 바깥 `states` 배열에 `{ id, value }`로 상태를 저장하고, `typeof s === "function"` 체크로 **`prev` 콜백**을 처리하는 원리 직접 구현
+
+```jsx
+// 부모(App)에서 상태 관리 → 형제 컴포넌트에 역할별 props 전달
+function App() {
+  const [name, setName] = useState("");
+  return (
+    <>
+      <ABox setName={setName} />  {/* 바꾸기만 함 → set 함수 */}
+      <BBox name={name} />        {/* 보여주기만 함 → 값 */}
+    </>
+  );
+}
+```
+
+### `pt01` — 헬스장 신규 회원 등록 폼 복습
+- `text` + `select` + `radio` + 복수 `checkbox`(`likeHe` 배열) + 약관 동의(`isAgree` 불리언)를 하나의 `user` 객체 상태로 관리
+
+```jsx
+const handleCheckedOnClick = (e) => {
+  const { value, checked } = e.target;
+  setUser({
+    ...user,
+    likeHe: checked
+      ? [...user.likeHe, value]
+      : user.likeHe.filter((item) => item !== value),
+  });
+};
+```
+
+### `pt02` — 카테고리 탭 필터링 (`CategoryButtons` · `MenuList`)
+- 버튼 클릭으로 `category`(`"전체"` / `"음료"` / `"디저트"`) 상태를 바꾸고, `MenuList`에서 조건부 필터링 후 `map` 출력
+
+```jsx
+const filteredMenus =
+  category === "전체"
+    ? menus
+    : menus.filter((m) => m.category === category);
+
+<ul>
+  {filteredMenus.map((m) => (
+    <li key={m.id}>{m.name}</li>
+  ))}
+</ul>
+```
+
+### `pt03` — 단일 파일 TODO 리스트 (`할 일` + `시간`, 추가/삭제)
+- `lastId` 상태 + 객체 입력창(`{ content, time }`) + `id` 기반 1건 삭제 연습
+
+```jsx
+const handleCreateOnClick = () => {
+  const newTodo = { id: lastId + 1, content: inputValue.content, time: inputValue.time };
+  setTodos([...todos, newTodo]);
+  setLastId(lastId + 1);
+};
+
+// 삭제 시 매개변수(todo.id)를 넘길 땐 반드시 () => 로 감싸기!
+<button onClick={() => handleDeleteOnClick(todo.id)}>삭제하기</button>
+```
+
+---
+
+## 💡 React 핵심 패턴 치트시트 (회상용)
+
+### 1. `map` · `filter` · `reduce` 한눈에 보기
+```js
+// map: 변신시키기 (배열 → 같은 길이의 배열)
+todos.map((todo) => <li key={todo.id}>{todo.content}</li>);
+
+// filter: 조건 맞는 것만 남기기 (삭제 / 검색)
+todos.filter((todo) => todo.id !== deleteId);
+
+// reduce: 배열을 값 1개로 합치기 (총합 계산, 초기값 0 필수!)
+products.reduce((acc, p) => acc + p.price * p.stock, 0);
+```
+
+### 2. `prev` 함수형 업데이트
+```jsx
+// 리액트가 직전 최신 상태값을 prev에 자동으로 넣어줌
+setCount((prev) => prev + 1);
+
+// 객체를 바로 리턴할 때는 소괄호 ({ ... })로 감싸기
+setTodoObj((prev) => ({
+  lastId: prev.lastId + 1,
+  todos: [...prev.todos, newTodo],
+}));
+```
+
+### 3. `props` 내려주기 공식
+| 자식 컴포넌트 역할 | 내려줄 `props` |
+| :--- | :--- |
+| 👀 보여주기(읽기)만 한다 | **값**만 (`menus`, `category`) |
+| 🎛️ 바꾸기만 한다 | **`set` 함수**만 (`setCategory`) |
+| 👀 읽고 + 🎛️ 바꾸기도 한다 | **둘 다** (`count`, `setCount`) |
+
+### 4. 이벤트 핸들러 & 엔터키
+```jsx
+// 매개변수 없을 때 → 이름만 전달
+<button onClick={handleAdd}>추가</button>
+
+// 매개변수 넘길 때 → () => 로 감싸기 (안 감싸면 렌더링 즉시 실행됨!)
+<button onClick={() => handleDelete(todo.id)}>삭제</button>
+
+// 엔터키 등록 (맥 한글 2번 입력 방지 포함)
+const handleKeyDown = (e) => {
+  if (e.nativeEvent.isComposing) return;
+  if (e.key === "Enter") handleAdd();
 };
 ```
 

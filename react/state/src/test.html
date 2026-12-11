@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let lastId = 0;
+        let states = [];
+
+        //useState 함수가 어디에 정의 되어있는 상태임
+        //그안에서 리턴값이 배열로 되어있고, 하나는 변수, 하나는 콜백 함수로 되어있음  
+        function useState(initValue) {
+            const newState = {
+                id: lastId + 1,
+                value: initValue,
+            };
+
+            states = [...states, newState];
+
+            function setValue(s) {
+                const id = lastId + 1;
+                console.log(typeof (s));
+
+
+                //들어온 매개변수가 값인지, 함수인지 확인하는 로직 
+                if (typeof (s) === "function") {
+                    states.find(state => state.id === id).value = s(state[0].value);
+                } else {
+                    states.find(state => state.id === id).value = s;
+                }ㅁ
+            }
+
+            return [newState.value, setValue];
+        }
+
+        function App() {
+
+            const [form, setForm] = useState(1);    //useState 함수 호출 일어남 
+
+            setForm((prev) => {
+                return prev + 100;
+            });
+
+            return;
+        }
+
+
+        //프로그램 시작 부분 
+        App();
+
+    </script>
+</body>
+
+</html>

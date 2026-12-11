@@ -49,7 +49,7 @@ function TodoHeader({ setTodoObj }) {
             handleSubmitOnClick();
         }
     }
-    //map ? 
+    //
   
 
     return <div className="todo-header">
