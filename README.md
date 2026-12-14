@@ -11,7 +11,7 @@ WEB-STUDY/
 ├── html/          # HTML5 기본 태그, 테이블, 폼 실습 + 학습정리 노트
 ├── css/           # CSS3 선택자, 박스 모델, Flex, 레이아웃, 미니 Todo UI
 ├── js/            # JavaScript 문법, 객체/배열, DOM 조작, 이벤트 실습
-└── react/         # Vite + React (ch01 ~ ch10, state, pt01 ~ pt03)
+└── react/         # Vite + React (ch01 ~ ch10, state, pt01 ~ pt04)
 ```
 
 ---
@@ -74,7 +74,7 @@ rootNode.appendChild(input);
 
 ---
 
-## 4. ⚛️ React (`react/ch01` ~ `ch10`, `state`, `pt01` ~ `pt03`)
+## 4. ⚛️ React (`react/ch01` ~ `ch10`, `state`, `pt01` ~ `pt04`)
 
 ### `ch01` — JSX 기본 문법
 - 단일 태그는 반드시 `/`로 닫기 (`<input />`)
@@ -209,7 +209,7 @@ const totalAmount = productObj.products
 
 ---
 
-## 5. 🧩 State 원리 & 개인 실습 (`react/state`, `pt01` ~ `pt03`)
+## 5. 🧩 State 원리 & 개인 실습 (`react/state`, `pt01` ~ `pt04`)
 
 ### `state` — 상태 끌어올리기(`ABox` ↔ `BBox`) & `useState` 내부 원리 (`test.html`)
 - 형제 컴포넌트끼리 값을 공유할 때는 **공통 부모(`App`)**에 `useState`를 두고, 바꾸는 쪽엔 `set` 함수, 보여주는 쪽엔 값을 `props`로 전달
@@ -271,6 +271,33 @@ const handleCreateOnClick = () => {
 
 // 삭제 시 매개변수(todo.id)를 넘길 땐 반드시 () => 로 감싸기!
 <button onClick={() => handleDeleteOnClick(todo.id)}>삭제하기</button>
+```
+
+### `pt04` — 상품관리 ERP (등록 버튼 · 조회 필터 · 재고 금액 합계)
+- 6개 입력창(`code`, `name`, `category`, `price`, `stock`, `regDate`)을 하나의 `form` 객체 상태로 묶고 `[e.target.name]: e.target.value`로 동적 업데이트
+- **등록 버튼 (`handleRegisterOnClick`)**: 빈 값 검증 → 숫자 변환(`Number`) → `[...products, newProduct]` 추가 → `lastId + 1` & `form` 초기화
+- **조회 버튼 (`handleSearchOnClick`)**: `keyword` 확정 후 `filter` + `reduce`로 조회 건수 및 재고 금액 합계 실시간 계산
+
+```jsx
+const handleFormOnChange = (e) => {
+  setForm({ ...form, [e.target.name]: e.target.value });
+};
+
+const handleRegisterOnClick = () => {
+  if (!form.code.trim() || !form.name.trim()) {
+    alert("상품코드와 상품명을 입력해주세요!");
+    return;
+  }
+  const newProduct = {
+    id: lastId + 1,
+    ...form,
+    price: Number(form.price),
+    stock: Number(form.stock),
+  };
+  setProducts([...products, newProduct]);
+  setLastId(lastId + 1);
+  setForm(initForm);
+};
 ```
 
 ---

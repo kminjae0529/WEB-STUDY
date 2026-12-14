@@ -9,6 +9,7 @@ function ProductTable({products, totalCount}) {
                 <div>재고금액합계 : {totalAmount}(원)</div>
             </div>
             <table>
+                
                 <thead>
                     <tr>
                         <th>
