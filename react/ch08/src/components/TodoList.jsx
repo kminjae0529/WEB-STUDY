@@ -23,6 +23,7 @@ function TodoList({ todoObj, setTodoObj }) {
             }),
         }));
     }
+    
 
     const handleDeleteOnClick = (todoId) => {
         setTodoObj((prev) => ({

@@ -11,7 +11,7 @@ WEB-STUDY/
 ├── html/          # HTML5 기본 태그, 테이블, 폼 실습 + 학습정리 노트
 ├── css/           # CSS3 선택자, 박스 모델, Flex, 레이아웃, 미니 Todo UI
 ├── js/            # JavaScript 문법, 객체/배열, DOM 조작, 이벤트 실습
-└── react/         # Vite + React (ch01 ~ ch10, state, pt01 ~ pt04)
+└── react/         # Vite + React (ch01 ~ ch10, state, pt01 ~ pt05)
 ```
 
 ---
@@ -74,7 +74,7 @@ rootNode.appendChild(input);
 
 ---
 
-## 4. ⚛️ React (`react/ch01` ~ `ch10`, `state`, `pt01` ~ `pt04`)
+## 4. ⚛️ React (`react/ch01` ~ `ch10`, `state`, `pt01` ~ `pt05`)
 
 ### `ch01` — JSX 기본 문법
 - 단일 태그는 반드시 `/`로 닫기 (`<input />`)
@@ -191,9 +191,10 @@ setTodoObj((prev) => ({
 </Layout>
 ```
 
-### `ch10` — 상품관리 ERP (검색 `filter` · 총합 `reduce` · 컴포넌트 분리)
-- `productObj = { lastId, products }`로 상품 목록 관리
-- **다중 조건 검색 (`filter` + `includes`)**과 **총 재고 금액 계산 (`reduce`)**을 체이닝으로 구현
+### `ch10` — 상품관리 ERP (`ProductForm` · `ProductTable` 분리 · 모드 전환 · 체크박스)
+- `productObj = { lastId, products }`로 상품 목록 관리 및 **`ProductForm` / `ProductTable`** 컴포넌트 분리
+- **화면 모드(`view` / `register` / `modify` / `delete`)**에 따른 입력창(`isFormEnabled`) 및 체크박스(`isCheckable`) 활성화 제어
+- **다중 조건 검색 (`filter` + `includes`)**, **총 재고 금액 계산 (`reduce`)**, **개별/전체 체크박스(`checkedIds`)**, **상품 등록(`registerProduct`)** 구현
 
 ```jsx
 // 코드/상품명/분류 중 하나라도 keyword를 포함하면 통과 → 가격*재고 누적 합계
@@ -205,11 +206,17 @@ const totalAmount = productObj.products
       p.category.includes(keyword)
   )
   .reduce((acc, cur) => acc + cur.price * cur.stock, 0);
+
+// 삭제 시 체크된 id 제외하고 남기기
+setProductObj((prev) => ({
+  ...prev,
+  products: prev.products.filter((p) => !checkedIds.includes(p.id)),
+}));
 ```
 
 ---
 
-## 5. 🧩 State 원리 & 개인 실습 (`react/state`, `pt01` ~ `pt04`)
+## 5. 🧩 State 원리 & 개인 실습 (`react/state`, `pt01` ~ `pt05`)
 
 ### `state` — 상태 끌어올리기(`ABox` ↔ `BBox`) & `useState` 내부 원리 (`test.html`)
 - 형제 컴포넌트끼리 값을 공유할 때는 **공통 부모(`App`)**에 `useState`를 두고, 바꾸는 쪽엔 `set` 함수, 보여주는 쪽엔 값을 `props`로 전달
@@ -297,6 +304,26 @@ const handleRegisterOnClick = () => {
   setProducts([...products, newProduct]);
   setLastId(lastId + 1);
   setForm(initForm);
+};
+```
+
+### `pt05` — 카페 메뉴 관리 앱 (등록 · 수정 · 삭제 CRUD 실습)
+- `CATEGORIES` 4개(`커피`, `논커피`, `디저트`, `에이드`)와 `form` 객체 상태로 메뉴 관리
+- **`prev` 함수형 업데이트**로 등록(`[...prev, newform]`), 삭제(`prev.filter`), 수정(`prev.map`) 구현
+- **`editId === null` 삼항 연산자**로 평소는 `등록` 버튼, 수정 시작 시 기존 값을 `form`에 채우고 `수정 완료` 버튼으로 전환
+
+```jsx
+// 수정 완료: editId와 일치하는 메뉴만 새 form 값으로 교체
+const handleEditSave = () => {
+  setMenus((prev) =>
+    prev.map((m) =>
+      m.id === editId
+        ? { ...m, ...form, price: Number(form.price) }
+        : m
+    )
+  );
+  setEditId(null);
+  setForm(INIT_FORM);
 };
 ```
 

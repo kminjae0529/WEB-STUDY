@@ -28,6 +28,7 @@ function App() {
     ]);
     
     const [lastId, setLastId] = useState(4);
+    
     const [form, setForm] = useState(initForm);
     const [searchInput, setSearchInput] = useState('');
     const [keyword, setKeyword] = useState('');

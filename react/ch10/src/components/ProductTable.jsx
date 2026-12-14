@@ -1,6 +1,15 @@
-function ProductTable({products, totalCount}) {
+import { useState } from "react";
 
-    const totalAmount =  products.reduce((acc, cur) => acc + (cur.price * cur.stock), 0)
+function ProductTable({ mode, products, totalCount, onCheck, onCheckAll, checkedIds }) {
+
+    const totalAmount = products.reduce((acc, cur) => acc + (cur.price * cur.stock), 0);
+    //isAllChecked : every, includes 배열 함수 사용 
+    const isCheckable = ["modify", "delete"].includes(mode);
+    const isAllChecked = products.length > 0 && products.filter(p=> !checkedIds.find(id => id === p.id)).length===0;   
+    // const isAllChecked1 = products.length > 0 && products.every(p => checkedIds.includes(p.id));
+
+
+
 
     return <>
         <main>
@@ -9,11 +18,15 @@ function ProductTable({products, totalCount}) {
                 <div>재고금액합계 : {totalAmount}(원)</div>
             </div>
             <table>
-                
                 <thead>
                     <tr>
                         <th>
-                            <input type="checkbox" />
+                            <input
+                                type="checkbox"
+                                disabled={!isCheckable}
+                                onChange={onCheckAll}
+                                checked={isAllChecked}
+                            />
                         </th>
                         <th>상품코드</th>
                         <th>상품명</th>
@@ -29,7 +42,12 @@ function ProductTable({products, totalCount}) {
                             .map(p => (
                                 <tr key={p.id}>
                                     <td>
-                                        <input type="checkbox" />
+                                        <input
+                                            type="checkbox"
+                                            disabled={!isCheckable}
+                                            checked={checkedIds.includes(p.id)}
+                                            onChange={() => onCheck(p.id)}
+                                        />
                                     </td>
                                     <td>{p.code}</td>
                                     <td>{p.name}</td>
