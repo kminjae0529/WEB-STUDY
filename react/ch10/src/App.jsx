@@ -86,7 +86,7 @@ function App() {
     //mode : 문서 참조하면 이런 조건이 있음 
     const isFormEnabled = mode === "register" || (mode === "modify" && checkedIds.length === 1);
 
-    const [form, setForm] = useState(EMPTY_FORM);
+    const [form, setForm] = useState(EMPTY_FORM);   //입력창 
 
     const handleSearchInputOnKeyDown = (e) => {
         if (e.key === "Enter") {

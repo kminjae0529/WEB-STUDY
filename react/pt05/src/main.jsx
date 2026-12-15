@@ -13,12 +13,14 @@ const INIT_FORM = {
 };
 
 function App() {
-  //메뉴 상태창 
+  //전 데이터들을 가지고 있고, 사용자가 등록버튼 눌렀을 때 화면에 출력되는 내용이 바뀌어야 하니까 보여지는 리스트를 추가해야 해 그래서 상태를 하나 만들어서 관리 
   const [menus, setMenus] = useState([
     { id: 1, name: "아메리카노", category: "커피", price: 4500 },
     { id: 2, name: "치즈케이크", category: "디저트", price: 6500 },
   ]);
-  const [lastId, setLastId] = useState(2);
+
+  
+  const [lastId, setLastId] = useState(2);  //상태값으로 저장해야 화면이 재랜더링 되었을 떄 iD 값이 초기화 안됨 
   const [form, setForm] = useState(INIT_FORM);  //입력 상태창 
   const [editId, setEditId] = useState(null);
   const [keyword, setKeyword] = useState("");
@@ -37,7 +39,6 @@ function App() {
     const newform = {
       id: nextId,
       ...form,
-      category: form.category,
       price: parseInt(form.price),
     }
 
@@ -68,9 +69,7 @@ function App() {
     setEditId(null);
     setForm(INIT_FORM);
   };
-
-  // TODO 5: 검색 필터 (일단 menus 그대로 두고 마지막에 filter 적용해보기)
-  const filteredMenus = menus;
+ 
 
   return (
     <div style={{ padding: 20 }}>
