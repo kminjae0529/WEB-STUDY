@@ -2,16 +2,19 @@
 import { useEffect } from 'react';
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client'
+import Pt01 from './Pt01';
+import Pt02 from './Pt02';
+import Pt03 from './Pt03';
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(<Pt03 />)
 
 function App() {
   const [a, setA] = useState(10);
   const [b, setB] = useState(30);
   const [c, setC] = useState(30);
 
-  useEffect(() => { console.log("App 마운트"); });  
-  useEffect(() => { console.log("App 마운트2"); }, [b]); 
+  useEffect(() => { console.log("App 마운트"); });
+  useEffect(() => { console.log("App 마운트2"); }, [b]);
   useEffect(() => { console.log("App 마운트3"); }, []); //최초 한 번만 실행
 
   //마운트 될 떄 콜백함수 1개, dependecy의존성. b의 상태가 바뀌었을때만 실행되는거임
@@ -28,6 +31,8 @@ function App() {
 
     <Box1 />
     <Box2 />
+    <Box3 />
+    <Box4 />
   </>
 }
 
@@ -50,11 +55,70 @@ function Box2() {
 }
 
 function Box3() {
+  //n1상태가 바뀔 때 n2에 연쇄적으로 이벤트를 발생하고 싶을 때 
   const [n1, setN1] = useState(10);
   const [n2, setN2] = useState(10);
-  
+  const [isLoading, setLoading] = useState(true);
+
+  const handleOnClick = () => {
+    setN1(n1 + 1);
+    setN2(n1 * 2);
+  }
+
+  useEffect(() => {
+    if (isLoading) {
+      setLoading(false)
+      return;
+    }
+    setN2(n1 * 2)
+  }, [n1]);
 
   return <div>
-    <button onClick={() => setB1(prev => prev + 1)}>증가</button>
+    <button onClick={handleOnClick}>증가</button>
+    <h1>{n1}</h1>
+    <h1>{n2}</h1>
   </div>
 }
+
+//
+function Box4() {
+
+  const [b4, setB4] = useState(0);
+
+  const handleOnClick = () => {
+    setB4(prev => prev + 1);
+  }
+
+  useEffect(() => {
+    console.log("Box4 마운트", b4);
+
+    //언마운트 : 리턴 안에 콜백함수 재정의
+    return () => {
+      console.log("Box4 언마운트", b4);
+    }
+  }, [b4])
+
+  return <>
+    <button onClick={handleOnClick}>B4버튼</button>
+  </>
+
+}
+
+let mount = () => { }
+let unmount = () => { }
+
+function uF(callBack) {
+  mount = callBack;
+  unmount = mount();
+}
+
+uF(() => {
+  console.log("마운트");
+  return ()=> {
+    console.log("언마운트");
+  }
+});
+
+
+mount();
+unmount;
