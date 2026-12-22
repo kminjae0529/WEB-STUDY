@@ -5,8 +5,10 @@ import { createRoot } from 'react-dom/client'
 import Pt01 from './Pt01';
 import Pt02 from './Pt02';
 import Pt03 from './Pt03';
+import Pt04 from './Pt04';
+import Pt06 from './Pt06';
 
-createRoot(document.getElementById('root')).render(<Pt03 />)
+createRoot(document.getElementById('root')).render(<Pt04 />)
 
 function App() {
   const [a, setA] = useState(10);
